@@ -10,5 +10,17 @@
         "title": "Homework 1",
         "due": "2027-01-15",
         "weight": 10
+    },
+    {
+        "course": "C Programming",
+        "title": "Homework 2",
+        "due": "2026-12-25",
+        "weight": 20
+    },
+    {
+        "course": "C Programming",
+        "title": "Homework 3",
+        "due": "2026-12-25",
+        "weight": 20
     }
 ]
