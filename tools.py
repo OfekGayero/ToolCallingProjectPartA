@@ -129,13 +129,17 @@ def add_course(name: str, lecturer: str, credits: float) -> str:
         if isinstance(courses, str):
             return courses
 
-        course = {
+        new_course = {
             "name": name,
             "lecturer": lecturer,
             "credits": credits
         }
+        #Verifying that the new course doesn't exist in the existing courses list
+        for course in courses:
+            if new_course["name"] == course["name"]:
+                return f"Error: course '{name}' already exists"
 
-        courses.append(course)
+        courses.append(new_course)
 
         with open(COURSES_FILE, "w", encoding="utf-8") as file:
             json.dump(courses, file, ensure_ascii=False, indent=4)
@@ -153,12 +157,7 @@ def add_course(name: str, lecturer: str, credits: float) -> str:
 
 
 @tool
-def add_assignment(
-    course_name: str,
-    title: str,
-    due_date: str,
-    weight: int
-) -> str:
+def add_assignment(course_name: str,title: str,due_date: str,weight: int) -> str:
     """
     Function Purpose: Saves a new assignment for a course.
     When to use: The user asks to add homework or an assignment.
@@ -170,21 +169,29 @@ def add_assignment(
             assignments = json.load(file)
 
         # Validate the date
-        datetime.fromisoformat(due_date)
+        datetime.strptime(due_date, "%Y-%m-%d")
 
-        assignment = {
+        new_assignment = {
             "course": course_name,
             "title": title,
             "due": due_date,
             "weight": weight
         }
 
-        assignments.append(assignment)
+        # Verifying that the new assignment has a related existing course
+        # Getting the courses list to search for the course
+        courses = get_courses.invoke({})
 
-        with open(ASSIGNMENTS_FILE, "w", encoding="utf-8") as file:
-            json.dump(assignments, file, ensure_ascii=False, indent=4)
-
-        return "Assignment added successfully"
+        # If loading the courses failed, return the error message
+        if isinstance(courses, str):
+            return courses
+        for course in courses:
+            if course["name"] == new_assignment["course"]:
+                assignments.append(new_assignment)
+                with open(ASSIGNMENTS_FILE, "w", encoding="utf-8") as file:
+                    json.dump(assignments, file, ensure_ascii=False, indent=4)
+                return "Assignment added successfully"
+        return f"Error: course {course_name} doesnt exist"
 
     except FileNotFoundError:
         return "Error: assignments file not found"
@@ -236,6 +243,20 @@ def add_note(course_name: str, note: str) -> str:
 def main():
     print(get_courses.invoke({}))
     print(get_today.invoke({}))
+    # Should be rejected: the course already exists
+    print(
+        add_course.invoke({"name": "אתיקה", "lecturer": "ד״ר דוד שטטר", "credits": 2})
+    )
+
+    # Should be rejected: the course doesn't exist
+    print(
+        add_assignment.invoke({
+            "course_name": "מערכות הפעלה",
+            "title": "תרגיל 1",
+            "due_date": "2027-01-20",
+            "weight": 5
+        })
+    )
 
 
 if __name__ == "__main__":

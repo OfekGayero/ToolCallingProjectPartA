@@ -33,8 +33,9 @@ agent = create_agent(
     tools=tools_list,
     system_prompt=(
         "You are a helpful course management assistant. "
-        "Use the available tools to answer questions "
-        "and manage courses, assignments and notes. "
+        "Use the available tools to manage courses, assignments and notes. "
+        "Do not add a course that already exists. "
+        "Do not add an assignment to a course that does not exist. "
         "Answer in the user's language."
     )
 )
@@ -60,11 +61,21 @@ def run_request(request: str):
 
 def main():
     run_request("אילו קורסים אני לומד?")
-    run_request("הוסיפו את הקורס אתיקה, מרצה ד״ר דוד שטטר, 2 נק״ז")
-    run_request("לקורס אתיקה הוסיפו מטלה ‘תרגיל בית 1’ לתאריך 15.1, משקל 10")
-    run_request("הוסיפו את הקורס אתיקה שוב")
-    run_request("לקורס מערכות הפעלה הוסיפו מטלה ‘תרגיל 1’ לתאריך 20.1, משקל 5")
-    run_request("מה צריך להגיש בחודש הקרוב?")
+    # run_request("הוסיפו את הקורס אתיקה, מרצה ד״ר דוד שטטר, 2 נק״ז")
+    # run_request("לקורס אתיקה הוסיפו מטלה ‘תרגיל בית 1’ לתאריך 15.1, משקל 10")
+    # run_request("הוסיפו את הקורס אתיקה שוב")
+    # run_request("לקורס מערכות הפעלה הוסיפו מטלה ‘תרגיל 1’ לתאריך 20.1, משקל 5")
+    # run_request("מה צריך להגיש בחודש הקרוב?")
+
+    # for i in range(3):
+    #     print(f"\nRequest 4 - Run {i + 1}")
+    #     run_request("הוסיפו את הקורס אתיקה שוב")
+    #
+    # for i in range(3):
+    #     print(f"\nRequest 5 - Run {i + 1}")
+    #     run_request(
+    #         "לקורס מערכות הפעלה הוסיפו מטלה ‘תרגיל 1’ לתאריך 20.1, משקל 5"
+    #     )
 
 
 if __name__ == "__main__":
