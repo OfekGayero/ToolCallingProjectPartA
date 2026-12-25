@@ -3,8 +3,11 @@
 import json
 from datetime import timedelta
 from datetime import datetime
+from json import tool
 
 from pathlib import Path
+
+import agent
 
 # Getting json directory path
 DATA_DIR = Path(__file__).parent / "data"
@@ -19,11 +22,10 @@ COURSES_FILE = DATA_DIR / "courses.json"
 NOTE_FILE = DATA_DIR / "notes.json"
 
 
-
+@tool
 # Function that gets assignment data and inserts it as a new assignments to the json file.
 # If successes the function returns success message.
 # If failed in any step the function catches the exception and returns an error message
-
 def add_assignment(course_name: str, title: str,
                    due_date: str, weight: int) -> str:
     """
@@ -74,6 +76,7 @@ def add_assignment(course_name: str, title: str,
     except OSError as error:
         return f"Error accessing file: {error}"
 
+@tool
 # Function that extracts all courses into list and returns it
 def get_courses()->list | str:
     """
@@ -97,6 +100,7 @@ def get_courses()->list | str:
     except OSError as error:
         return f"Error accessing file: {error}"
 
+@tool
 # Function that gets course data and inserts it as a new course to the json file.
 # If successes the function returns success message.
 # If failed in any step the function catches the exception and returns an error message
@@ -110,7 +114,7 @@ def add_course(name: str, lecturer: str,
     try:
         # Opens the courses file,
         # And store the current contents in courses list variable
-        courses = get_courses()
+        courses = get_courses().invoke
 
         # If we got an error when getting the courses, error will be returned
         if isinstance(courses, str):
@@ -144,7 +148,7 @@ def add_course(name: str, lecturer: str,
     except OSError as error:
         return f"Error accessing file: {error}"
 
-
+@tool
 # Function that gets note data and inserts it as a new note to the json file.
 # If the notes file doesn't exist it,exception appears and notes file is created to be used by the function.
 # Once the insertion is completed the function prints a success message.
@@ -186,6 +190,7 @@ def add_note(course_name:str, note:str) -> str:
     except OSError as error:
         return f"Error accessing file: {error}"
 
+@tool
 def get_today()->str:
     """
          Function Purpose: Returns today's date, and in which format.
@@ -193,6 +198,7 @@ def get_today()->str:
      """
     return str(datetime.now().date())
 
+@tool
 def get_assignments(course_name: str) -> list | str:
     """
     Function Purpose: Returns all assignments for a specific course.
@@ -228,6 +234,7 @@ def get_assignments(course_name: str) -> list | str:
     except OSError as error:
         return f"Error accessing file: {error}"
 
+@tool
 def get_upcoming_deadlines(days: int) -> list | str:
     """
     Function Purpose: Returns assignments due within the given number of days.
@@ -280,7 +287,6 @@ def get_upcoming_deadlines(days: int) -> list | str:
     # Exception if file permission failed
     except OSError as error:
         return f"Error accessing file: {error}"
-
 
 # Main function for running
 def main():
