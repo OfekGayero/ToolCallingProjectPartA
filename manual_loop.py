@@ -70,8 +70,8 @@ def run_with_tools(user_message: str) -> str:
     messages: list[dict[str, Any]] = [
         {"role": "user", "content": user_message}
     ]
-
     while True:
+        # Send the conversation and available tools to the LLM and store its response
         response = client.messages.create(
             model="claude-sonnet-4-6",
             max_tokens=1024,
@@ -82,6 +82,8 @@ def run_with_tools(user_message: str) -> str:
         print(f"Stop reason: {response.stop_reason}")
         print(f"Input tokens: {response.usage.input_tokens}")
 
+        # If llm finished its answer,
+        # We extract the text and return it to whoever called it
         if response.stop_reason == "end_turn":
             return "".join(
                 block.text for block in response.content
@@ -93,20 +95,27 @@ def run_with_tools(user_message: str) -> str:
             raise RuntimeError(
                 f"Unexpected stop reason: {response.stop_reason}"
             )
-
+        # Prints the fool response from llm
         print(f"Response content: {response.content}")
+
+        # Add the LLM's tool request to the conversation history known as messages
         messages.append({
             "role": "assistant",
             "content": response.content
         })
-
+        # Starts an empty list for current round's results.
         tool_results = []
 
+        # Extracting the tool requests
         for block in response.content:
             if block.type == "tool_use":
                 print(f"Calling {block.name}({block.input})")
 
-                result = tool_impls[block.name](**block.input)
+                #result = tool_impls[block.name](**block.input)
+
+                # Our code finds the function the LLM asked for in tool_impls and runs it with the LLM's inputs
+                function = tool_impls[block.name]  # find the function, for example get_courses
+                result = function(**block.input)  # run it
 
                 tool_results.append({
                     "type": "tool_result",
@@ -114,6 +123,7 @@ def run_with_tools(user_message: str) -> str:
                     "content": str(result)
                 })
 
+        # Add the tool results to the conversation history known as messages
         messages.append({
             "role": "user",
             "content": tool_results
