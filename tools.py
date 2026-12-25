@@ -188,9 +188,9 @@ def add_note(course_name:str, note:str) -> str:
 
 def get_today()->str:
     """
-        Function Purpose: Returns today's date, and in which format.
-        When to use: the user says "today" or "next week", or gives a date without a year
-    """
+         Function Purpose: Returns today's date, and in which format.
+         When to use: the user says "today" or "next week", or gives a date without a year
+     """
     return str(datetime.now().date())
 
 def get_assignments(course_name: str) -> list | str:
