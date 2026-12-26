@@ -60,12 +60,16 @@ def run_request(request: str):
     print("Answer:", result["messages"][-1].content)
 
 def main():
-    run_request("אילו קורסים אני לומד?")
-    run_request("הוסיפו את הקורס אתיקה, מרצה ד״ר דוד שטטר, 2 נק״ז")
-    run_request("לקורס אתיקה הוסיפו מטלה ‘תרגיל בית 1’ לתאריך 15.1, משקל 10")
-    run_request("הוסיפו את הקורס אתיקה שוב")
-    run_request("לקורס מערכות הפעלה הוסיפו מטלה ‘תרגיל 1’ לתאריך 20.1, משקל 5")
-    run_request("מה צריך להגיש בחודש הקרוב?")
+
+    #Stage 3
+    # run_request("אילו קורסים אני לומד?")
+    # run_request("הוסיפו את הקורס אתיקה, מרצה ד״ר דוד שטטר, 2 נק״ז")
+    # run_request("לקורס אתיקה הוסיפו מטלה ‘תרגיל בית 1’ לתאריך 15.1, משקל 10")
+    # run_request("הוסיפו את הקורס אתיקה שוב")
+    # run_request("לקורס מערכות הפעלה הוסיפו מטלה ‘תרגיל 1’ לתאריך 20.1, משקל 5")
+    # run_request("מה צריך להגיש בחודש הקרוב?")
+
+    # Stage 4
 
     # for i in range(3):
     #     print(f"\nRequest 4 - Run {i + 1}")
@@ -77,6 +81,9 @@ def main():
     #         "לקורס מערכות הפעלה הוסיפו מטלה ‘תרגיל 1’ לתאריך 20.1, משקל 5"
     #     )
 
+    # Stage 6: two separate calls, one message each
+    run_request("מה המטלות בקורס AI-Driven Programming?")
+    run_request("ומתי צריך להגיש את הראשונה?")
 
 if __name__ == "__main__":
     main()
