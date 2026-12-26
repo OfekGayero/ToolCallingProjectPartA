@@ -81,7 +81,7 @@ def main():
     #         "לקורס מערכות הפעלה הוסיפו מטלה ‘תרגיל 1’ לתאריך 20.1, משקל 5"
     #     )
 
-    # Stage 6: two separate calls, one message each
+    # Stage 6
     run_request("מה המטלות בקורס AI-Driven Programming?")
     run_request("ומתי צריך להגיש את הראשונה?")
 
