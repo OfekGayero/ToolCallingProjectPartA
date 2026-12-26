@@ -1,6 +1,4 @@
-google-genai
-langchain
-langchain-google-genai
-python-dotenv
 anthropic
+langchain
 langchain-anthropic
+python-dotenv
